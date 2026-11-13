@@ -1,5 +1,6 @@
 # ===== Hasil build (dibuat ulang otomatis) =====
 build/
+target/
 dist/
 *.class
 

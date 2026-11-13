@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/context
+           http://www.springframework.org/schema/context/spring-context.xsd">
+
+    <!-- Activate component scanning for Spring-managed components -->
+    <context:component-scan base-package="ihsse"/>
+
+    <!-- Database DataSource definition -->
+    <bean id="dataSource" class="com.mysql.cj.jdbc.MysqlDataSource">
+        <property name="url" value="${db.url}"/>
+        <property name="username" value="${db.user}"/>
+        <property name="password" value="${db.password}"/>
+    </bean>
+
+    <!-- Hibernate SessionFactory Spring-managed -->
+    <bean id="sessionFactory" class="org.springframework.orm.hibernate6.LocalSessionFactoryBean">
+        <property name="dataSource" ref="dataSource"/>
+        <property name="hibernateProperties">
+            <props>
+                <prop key="hibernate.dialect">org.hibernate.dialect.MariaDBDialect</prop>
+                <prop key="hibernate.show_sql">true</prop>
+                <prop key="hibernate.format_sql">true</prop>
+                <prop key="hibernate.hbm2ddl.auto">none</prop>
+                <prop key="hibernate.current_session_context_class">thread</prop>
+            </props>
+        </property>
+        <property name="annotatedClasses">
+            <list>
+                <value>ihsse.orm.entity.AdminEntity</value>
+                <value>ihsse.orm.entity.VideoEntity</value>
+            </list>
+        </property>
+        <property name="packagesToScan">
+            <list>
+                <value>ihsse.model</value>
+            </list>
+        </property>
+    </bean>
+
+    <!-- Hibernate Transaction Manager -->
+    <bean id="transactionManager" class="org.springframework.orm.hibernate6.SpringTransactionManager">
+        <property name="sessionFactory" ref="sessionFactory"/>
+    </bean>
+
+    <!-- Activate annotation-driven transaction management -->
+    <bean class="org.springframework.transaction.annotation.AnnotationTransactionAttributeSource"/>
+    <bean class="org.springframework.transaction.interceptor.TransactionInterceptor">
+        <property name="transactionManager" ref="transactionManager"/>
+        <property name="transactionAttributeSource" ref="annotationTransactionAttributeSource"/>
+    </bean>
+    <aop:config/>
+</beans>

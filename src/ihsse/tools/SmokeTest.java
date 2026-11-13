@@ -11,6 +11,9 @@ import ihsse.model.Pengunjung;
 import ihsse.model.SertifikatInduksi;
 import ihsse.model.StatusInsiden;
 import ihsse.model.VisitorPass;
+import ihsse.model.VideoTutorial;
+import ihsse.orm.dao.AdminHibernateDao;
+import ihsse.orm.dao.VideoHibernateDao;
 import ihsse.service.InduksiService;
 import ihsse.service.InformasiService;
 import ihsse.service.InsidenService;
@@ -26,7 +29,7 @@ import java.time.LocalTime;
 
 /**
  * Smoke test database + service. Jalankan dengan:
- * java -cp "build\classes;lib\mysql-connector-j-8.3.0.jar" ihsse.tools.SmokeTest
+ * java -cp "build\classes;lib\*" ihsse.tools.SmokeTest
  */
 public final class SmokeTest {
 
@@ -47,7 +50,10 @@ public final class SmokeTest {
 
             AdminDao adminDao = new AdminDao();
             Admin admin = adminDao.login("admin", "admin123");
-            cek(admin != null, "login admin / admin123");
+            cek(admin != null, "login admin via JDBC");
+
+            Admin adminHibernate = new AdminHibernateDao().login("admin", "admin123");
+            cek(adminHibernate != null, "login admin via Hibernate");
 
             InformasiService informasiService = new InformasiService();
             cek(!informasiService.semuaInformasi().isEmpty(), "data informasi HSSE terbaca");
@@ -57,6 +63,15 @@ public final class SmokeTest {
             String suffix = String.valueOf(System.currentTimeMillis());
             suffix = suffix.substring(Math.max(0, suffix.length() - 8));
             fasilitasKode = "TST-SAF-" + suffix;
+
+            VideoHibernateDao videoDao = new VideoHibernateDao();
+            String videoId = "TV" + suffix.substring(Math.max(0, suffix.length() - 6));
+            videoDao.insert(new VideoTutorial(videoId, "Video Uji Hibernate",
+                    "Safety", 90, "https://example.com/video-uji"));
+            cek(videoDao.findAll().stream()
+                            .anyMatch(v -> videoId.equals(v.getId())),
+                    "CREATE video via Hibernate");
+            cek(videoDao.delete(videoId), "DELETE video via Hibernate");
 
             FasilitasKeselamatan fasilitas = new FasilitasKeselamatan(
                     fasilitasKode, "APAR Uji Smoke", "Ruang Uji", "Fasilitas uji",

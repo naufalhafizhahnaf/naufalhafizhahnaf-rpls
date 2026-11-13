@@ -1,0 +1,1037 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Form version="1.3" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JPanelFormInfo">
+  <Properties>
+    <Property name="opaque" type="boolean" value="false" />
+    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+      <Color blue="f8" green="f6" red="f4" type="rgb" />
+    </Property>
+    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+      <Color blue="29" green="25" red="21" type="rgb" />
+    </Property>
+    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+      <Font name="sansserif" size="12" style="0" />
+    </Property>
+  </Properties>
+  <AuxValues>
+    <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0" />
+    <AuxValue name="FormSettings_autoSetComponentName" type="java.lang.Boolean" value="false" />
+    <AuxValue name="FormSettings_generateFQN" type="java.lang.Boolean" value="true" />
+    <AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false" />
+    <AuxValue name="FormSettings_i18nAutoMode" type="java.lang.Boolean" value="false" />
+    <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="0" />
+    <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false" />
+    <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2" />
+  </AuxValues>
+  <Layout class="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout">
+    <Property name="hgap" type="int" value="0" />
+    <Property name="vgap" type="int" value="0" />
+  </Layout>
+  <SubComponents>
+    <Container class="javax.swing.JTabbedPane" name="design_tabs">
+      <Properties>
+        <Property name="opaque" type="boolean" value="false" />
+        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="f8" green="f6" red="f4" type="rgb" />
+        </Property>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="29" green="25" red="21" type="rgb" />
+        </Property>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Segoe UI" size="13" style="0" />
+        </Property>
+      </Properties>
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="(javax.swing.JTabbedPane) formComponents.get(&quot;root/0&quot;)" />
+      </AuxValues>
+      <Constraints>
+        <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
+          <BorderConstraints direction="Center" />
+        </Constraint>
+      </Constraints>
+      <SubComponents>
+        <Container class="javax.swing.JPanel" name="design_component_0_0">
+          <Properties>
+            <Property name="opaque" type="boolean" value="false" />
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="f8" green="f6" red="f4" type="rgb" />
+            </Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="29" green="25" red="21" type="rgb" />
+            </Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="sansserif" size="12" style="0" />
+            </Property>
+          </Properties>
+          <AuxValues>
+            <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="(javax.swing.JPanel) formComponents.get(&quot;root/0/0&quot;)" />
+          </AuxValues>
+          <Constraints>
+            <Constraint layoutClass="org.netbeans.modules.form.compat2.layoutsupport.JTabbedPaneSupportLayout" value="org.netbeans.modules.form.compat2.layoutsupport.JTabbedPaneSupportLayout$JTabbedPaneConstraintsDescription">
+              <JTabbedPaneConstraints tabName="Laporkan Insiden">
+                <Property name="tabTitle" type="java.lang.String" value="Laporkan Insiden" />
+              </JTabbedPaneConstraints>
+            </Constraint>
+          </Constraints>
+          <Layout class="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout">
+            <Property name="hgap" type="int" value="0" />
+            <Property name="vgap" type="int" value="0" />
+          </Layout>
+          <SubComponents>
+            <Container class="javax.swing.JPanel" name="design_component_0_0_0">
+              <Properties>
+                <Property name="opaque" type="boolean" value="true" />
+                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                  <Color blue="ff" green="ff" red="ff" type="rgb" />
+                </Property>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                  <Color blue="29" green="25" red="21" type="rgb" />
+                </Property>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                  <Font name="sansserif" size="12" style="0" />
+                </Property>
+                <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                  <Border info="org.netbeans.modules.form.compat2.border.CompoundBorderInfo">
+                    <CompoundBorder>
+                      <Property name="outsideBorder" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                        <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
+                          <LineBorder roundedCorners="true" thickness="1">
+                            <Color blue="e6" green="e2" red="de" type="rgb" />
+                          </LineBorder>
+                        </Border>
+                      </Property>
+                      <Property name="insideBorder" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                        <Border info="org.netbeans.modules.form.compat2.border.EmptyBorderInfo">
+                          <EmptyBorder>
+                            <Insets top="16" left="18" bottom="16" right="18" />
+                          </EmptyBorder>
+                        </Border>
+                      </Property>
+                    </CompoundBorder>
+                  </Border>
+                </Property>
+              </Properties>
+              <AuxValues>
+                <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="(javax.swing.JPanel) formComponents.get(&quot;root/0/0/0&quot;)" />
+              </AuxValues>
+              <Constraints>
+                <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
+                  <BorderConstraints direction="North" />
+                </Constraint>
+              </Constraints>
+              <Layout class="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout">
+                <Property name="hgap" type="int" value="0" />
+                <Property name="vgap" type="int" value="12" />
+              </Layout>
+              <SubComponents>
+                <Container class="javax.swing.JPanel" name="design_component_0_0_0_0">
+                  <Properties>
+                    <Property name="opaque" type="boolean" value="false" />
+                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                      <Color blue="f8" green="f6" red="f4" type="rgb" />
+                    </Property>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                      <Color blue="29" green="25" red="21" type="rgb" />
+                    </Property>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="sansserif" size="12" style="0" />
+                    </Property>
+                  </Properties>
+                  <AuxValues>
+                    <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="(javax.swing.JPanel) formComponents.get(&quot;root/0/0/0/0&quot;)" />
+                  </AuxValues>
+                  <Constraints>
+                    <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
+                      <BorderConstraints direction="North" />
+                    </Constraint>
+                  </Constraints>
+                  <Layout class="org.netbeans.modules.form.compat2.layouts.DesignBoxLayout">
+                    <Property name="axis" type="int" value="1" />
+                  </Layout>
+                  <SubComponents>
+                    <Component class="javax.swing.JLabel" name="design_component_0_0_0_0_0">
+                      <Properties>
+                        <Property name="opaque" type="boolean" value="false" />
+                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="f8" green="f6" red="f4" type="rgb" />
+                        </Property>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="29" green="25" red="21" type="rgb" />
+                        </Property>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="Segoe UI" size="13" style="1" />
+                        </Property>
+                        <Property name="text" type="java.lang.String" value="Form Laporan Insiden" />
+                        <Property name="horizontalAlignment" type="int" value="10" />
+                      </Properties>
+                      <AuxValues>
+                        <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="(javax.swing.JLabel) formComponents.get(&quot;root/0/0/0/0/0&quot;)" />
+                      </AuxValues>
+                    </Component>
+                    <Component class="javax.swing.JLabel" name="design_component_0_0_0_0_1">
+                      <Properties>
+                        <Property name="opaque" type="boolean" value="false" />
+                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="f8" green="f6" red="f4" type="rgb" />
+                        </Property>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="7d" green="75" red="6c" type="rgb" />
+                        </Property>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="Segoe UI" size="11" style="0" />
+                        </Property>
+                        <Property name="text" type="java.lang.String" value="Laporan akan masuk dengan status Baru dan diverifikasi admin." />
+                        <Property name="horizontalAlignment" type="int" value="10" />
+                      </Properties>
+                      <AuxValues>
+                        <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="(javax.swing.JLabel) formComponents.get(&quot;root/0/0/0/0/1&quot;)" />
+                      </AuxValues>
+                    </Component>
+                  </SubComponents>
+                </Container>
+                <Container class="javax.swing.JPanel" name="design_component_0_0_0_1">
+                  <Properties>
+                    <Property name="opaque" type="boolean" value="false" />
+                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                      <Color blue="f8" green="f6" red="f4" type="rgb" />
+                    </Property>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                      <Color blue="29" green="25" red="21" type="rgb" />
+                    </Property>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="sansserif" size="12" style="0" />
+                    </Property>
+                  </Properties>
+                  <AuxValues>
+                    <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="(javax.swing.JPanel) formComponents.get(&quot;root/0/0/0/1&quot;)" />
+                  </AuxValues>
+                  <Constraints>
+                    <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
+                      <BorderConstraints direction="Center" />
+                    </Constraint>
+                  </Constraints>
+                  <Layout class="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" />
+                  <SubComponents>
+                    <Component class="javax.swing.JLabel" name="design_component_0_0_0_1_0">
+                      <Properties>
+                        <Property name="opaque" type="boolean" value="false" />
+                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="f8" green="f6" red="f4" type="rgb" />
+                        </Property>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="29" green="25" red="21" type="rgb" />
+                        </Property>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="Segoe UI" size="13" style="1" />
+                        </Property>
+                        <Property name="text" type="java.lang.String" value="Nama Pelapor" />
+                        <Property name="horizontalAlignment" type="int" value="10" />
+                      </Properties>
+                      <AuxValues>
+                        <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="(javax.swing.JLabel) formComponents.get(&quot;root/0/0/0/1/0&quot;)" />
+                      </AuxValues>
+                      <Constraints>
+                        <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
+                          <GridBagConstraints gridX="0" gridY="0" gridWidth="1" gridHeight="1" fill="0" ipadX="0" ipadY="0" anchor="18" weightX="0.0" weightY="0.0" insetsTop="6" insetsLeft="0" insetsBottom="6" insetsRight="12" />
+                        </Constraint>
+                      </Constraints>
+                    </Component>
+                    <Component class="javax.swing.JTextField" name="design_namaPelaporField">
+                      <Properties>
+                        <Property name="opaque" type="boolean" value="false" />
+                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="ff" green="ff" red="ff" type="rgb" />
+                        </Property>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="29" green="25" red="21" type="rgb" />
+                        </Property>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="Segoe UI" size="13" style="0" />
+                        </Property>
+                        <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                          <Border info="org.netbeans.modules.form.compat2.border.CompoundBorderInfo">
+                            <CompoundBorder>
+                              <Property name="outsideBorder" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                                <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
+                                  <LineBorder roundedCorners="true" thickness="1">
+                                    <Color blue="e6" green="e2" red="de" type="rgb" />
+                                  </LineBorder>
+                                </Border>
+                              </Property>
+                              <Property name="insideBorder" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                                <Border info="org.netbeans.modules.form.compat2.border.EmptyBorderInfo">
+                                  <EmptyBorder>
+                                    <Insets top="7" left="9" bottom="7" right="9" />
+                                  </EmptyBorder>
+                                </Border>
+                              </Property>
+                            </CompoundBorder>
+                          </Border>
+                        </Property>
+                      </Properties>
+                      <AuxValues>
+                        <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="(javax.swing.JTextField) formComponents.get(&quot;root/0/0/0/1/1&quot;)" />
+                      </AuxValues>
+                      <Constraints>
+                        <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
+                          <GridBagConstraints gridX="1" gridY="0" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" anchor="18" weightX="1.0" weightY="0.0" insetsTop="6" insetsLeft="0" insetsBottom="6" insetsRight="0" />
+                        </Constraint>
+                      </Constraints>
+                    </Component>
+                    <Component class="javax.swing.JLabel" name="design_component_0_0_0_1_2">
+                      <Properties>
+                        <Property name="opaque" type="boolean" value="false" />
+                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="f8" green="f6" red="f4" type="rgb" />
+                        </Property>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="29" green="25" red="21" type="rgb" />
+                        </Property>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="Segoe UI" size="13" style="1" />
+                        </Property>
+                        <Property name="text" type="java.lang.String" value="Kontak" />
+                        <Property name="horizontalAlignment" type="int" value="10" />
+                      </Properties>
+                      <AuxValues>
+                        <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="(javax.swing.JLabel) formComponents.get(&quot;root/0/0/0/1/2&quot;)" />
+                      </AuxValues>
+                      <Constraints>
+                        <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
+                          <GridBagConstraints gridX="0" gridY="1" gridWidth="1" gridHeight="1" fill="0" ipadX="0" ipadY="0" anchor="18" weightX="0.0" weightY="0.0" insetsTop="6" insetsLeft="0" insetsBottom="6" insetsRight="12" />
+                        </Constraint>
+                      </Constraints>
+                    </Component>
+                    <Component class="javax.swing.JTextField" name="design_kontakField">
+                      <Properties>
+                        <Property name="opaque" type="boolean" value="false" />
+                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="ff" green="ff" red="ff" type="rgb" />
+                        </Property>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="29" green="25" red="21" type="rgb" />
+                        </Property>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="Segoe UI" size="13" style="0" />
+                        </Property>
+                        <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                          <Border info="org.netbeans.modules.form.compat2.border.CompoundBorderInfo">
+                            <CompoundBorder>
+                              <Property name="outsideBorder" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                                <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
+                                  <LineBorder roundedCorners="true" thickness="1">
+                                    <Color blue="e6" green="e2" red="de" type="rgb" />
+                                  </LineBorder>
+                                </Border>
+                              </Property>
+                              <Property name="insideBorder" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                                <Border info="org.netbeans.modules.form.compat2.border.EmptyBorderInfo">
+                                  <EmptyBorder>
+                                    <Insets top="7" left="9" bottom="7" right="9" />
+                                  </EmptyBorder>
+                                </Border>
+                              </Property>
+                            </CompoundBorder>
+                          </Border>
+                        </Property>
+                      </Properties>
+                      <AuxValues>
+                        <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="(javax.swing.JTextField) formComponents.get(&quot;root/0/0/0/1/3&quot;)" />
+                      </AuxValues>
+                      <Constraints>
+                        <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
+                          <GridBagConstraints gridX="1" gridY="1" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" anchor="18" weightX="1.0" weightY="0.0" insetsTop="6" insetsLeft="0" insetsBottom="6" insetsRight="0" />
+                        </Constraint>
+                      </Constraints>
+                    </Component>
+                    <Component class="javax.swing.JLabel" name="design_component_0_0_0_1_4">
+                      <Properties>
+                        <Property name="opaque" type="boolean" value="false" />
+                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="f8" green="f6" red="f4" type="rgb" />
+                        </Property>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="29" green="25" red="21" type="rgb" />
+                        </Property>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="Segoe UI" size="13" style="1" />
+                        </Property>
+                        <Property name="text" type="java.lang.String" value="Lokasi" />
+                        <Property name="horizontalAlignment" type="int" value="10" />
+                      </Properties>
+                      <AuxValues>
+                        <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="(javax.swing.JLabel) formComponents.get(&quot;root/0/0/0/1/4&quot;)" />
+                      </AuxValues>
+                      <Constraints>
+                        <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
+                          <GridBagConstraints gridX="0" gridY="2" gridWidth="1" gridHeight="1" fill="0" ipadX="0" ipadY="0" anchor="18" weightX="0.0" weightY="0.0" insetsTop="6" insetsLeft="0" insetsBottom="6" insetsRight="12" />
+                        </Constraint>
+                      </Constraints>
+                    </Component>
+                    <Component class="javax.swing.JTextField" name="design_lokasiField">
+                      <Properties>
+                        <Property name="opaque" type="boolean" value="false" />
+                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="ff" green="ff" red="ff" type="rgb" />
+                        </Property>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="29" green="25" red="21" type="rgb" />
+                        </Property>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="Segoe UI" size="13" style="0" />
+                        </Property>
+                        <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                          <Border info="org.netbeans.modules.form.compat2.border.CompoundBorderInfo">
+                            <CompoundBorder>
+                              <Property name="outsideBorder" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                                <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
+                                  <LineBorder roundedCorners="true" thickness="1">
+                                    <Color blue="e6" green="e2" red="de" type="rgb" />
+                                  </LineBorder>
+                                </Border>
+                              </Property>
+                              <Property name="insideBorder" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                                <Border info="org.netbeans.modules.form.compat2.border.EmptyBorderInfo">
+                                  <EmptyBorder>
+                                    <Insets top="7" left="9" bottom="7" right="9" />
+                                  </EmptyBorder>
+                                </Border>
+                              </Property>
+                            </CompoundBorder>
+                          </Border>
+                        </Property>
+                      </Properties>
+                      <AuxValues>
+                        <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="(javax.swing.JTextField) formComponents.get(&quot;root/0/0/0/1/5&quot;)" />
+                      </AuxValues>
+                      <Constraints>
+                        <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
+                          <GridBagConstraints gridX="1" gridY="2" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" anchor="18" weightX="1.0" weightY="0.0" insetsTop="6" insetsLeft="0" insetsBottom="6" insetsRight="0" />
+                        </Constraint>
+                      </Constraints>
+                    </Component>
+                    <Component class="javax.swing.JLabel" name="design_component_0_0_0_1_6">
+                      <Properties>
+                        <Property name="opaque" type="boolean" value="false" />
+                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="f8" green="f6" red="f4" type="rgb" />
+                        </Property>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="29" green="25" red="21" type="rgb" />
+                        </Property>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="Segoe UI" size="13" style="1" />
+                        </Property>
+                        <Property name="text" type="java.lang.String" value="Waktu Kejadian" />
+                        <Property name="horizontalAlignment" type="int" value="10" />
+                      </Properties>
+                      <AuxValues>
+                        <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="(javax.swing.JLabel) formComponents.get(&quot;root/0/0/0/1/6&quot;)" />
+                      </AuxValues>
+                      <Constraints>
+                        <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
+                          <GridBagConstraints gridX="0" gridY="3" gridWidth="1" gridHeight="1" fill="0" ipadX="0" ipadY="0" anchor="18" weightX="0.0" weightY="0.0" insetsTop="6" insetsLeft="0" insetsBottom="6" insetsRight="12" />
+                        </Constraint>
+                      </Constraints>
+                    </Component>
+                    <Component class="javax.swing.JTextField" name="design_waktuField">
+                      <Properties>
+                        <Property name="opaque" type="boolean" value="false" />
+                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="ff" green="ff" red="ff" type="rgb" />
+                        </Property>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="29" green="25" red="21" type="rgb" />
+                        </Property>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="Segoe UI" size="13" style="0" />
+                        </Property>
+                        <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                          <Border info="org.netbeans.modules.form.compat2.border.CompoundBorderInfo">
+                            <CompoundBorder>
+                              <Property name="outsideBorder" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                                <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
+                                  <LineBorder roundedCorners="true" thickness="1">
+                                    <Color blue="e6" green="e2" red="de" type="rgb" />
+                                  </LineBorder>
+                                </Border>
+                              </Property>
+                              <Property name="insideBorder" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                                <Border info="org.netbeans.modules.form.compat2.border.EmptyBorderInfo">
+                                  <EmptyBorder>
+                                    <Insets top="7" left="9" bottom="7" right="9" />
+                                  </EmptyBorder>
+                                </Border>
+                              </Property>
+                            </CompoundBorder>
+                          </Border>
+                        </Property>
+                      </Properties>
+                      <AuxValues>
+                        <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="(javax.swing.JTextField) formComponents.get(&quot;root/0/0/0/1/7&quot;)" />
+                      </AuxValues>
+                      <Constraints>
+                        <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
+                          <GridBagConstraints gridX="1" gridY="3" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" anchor="18" weightX="1.0" weightY="0.0" insetsTop="6" insetsLeft="0" insetsBottom="6" insetsRight="0" />
+                        </Constraint>
+                      </Constraints>
+                    </Component>
+                    <Component class="javax.swing.JLabel" name="design_component_0_0_0_1_8">
+                      <Properties>
+                        <Property name="opaque" type="boolean" value="false" />
+                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="f8" green="f6" red="f4" type="rgb" />
+                        </Property>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="29" green="25" red="21" type="rgb" />
+                        </Property>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="Segoe UI" size="13" style="1" />
+                        </Property>
+                        <Property name="text" type="java.lang.String" value="Deskripsi" />
+                        <Property name="horizontalAlignment" type="int" value="10" />
+                      </Properties>
+                      <AuxValues>
+                        <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="(javax.swing.JLabel) formComponents.get(&quot;root/0/0/0/1/8&quot;)" />
+                      </AuxValues>
+                      <Constraints>
+                        <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
+                          <GridBagConstraints gridX="0" gridY="4" gridWidth="1" gridHeight="1" fill="0" ipadX="0" ipadY="0" anchor="18" weightX="0.0" weightY="0.0" insetsTop="6" insetsLeft="0" insetsBottom="6" insetsRight="12" />
+                        </Constraint>
+                      </Constraints>
+                    </Component>
+                    <Container class="javax.swing.JScrollPane" name="design_component_0_0_0_1_9">
+                      <Properties>
+                        <Property name="opaque" type="boolean" value="false" />
+                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="f8" green="f6" red="f4" type="rgb" />
+                        </Property>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="29" green="25" red="21" type="rgb" />
+                        </Property>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="sansserif" size="12" style="0" />
+                        </Property>
+                        <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                          <Dimension value="[0, 95]" />
+                        </Property>
+                        <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                          <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
+                            <LineBorder roundedCorners="true" thickness="1">
+                              <Color blue="e6" green="e2" red="de" type="rgb" />
+                            </LineBorder>
+                          </Border>
+                        </Property>
+                      </Properties>
+                      <AuxValues>
+                        <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="(javax.swing.JScrollPane) formComponents.get(&quot;root/0/0/0/1/9&quot;)" />
+                      </AuxValues>
+                      <Constraints>
+                        <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
+                          <GridBagConstraints gridX="1" gridY="4" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" anchor="18" weightX="1.0" weightY="0.0" insetsTop="6" insetsLeft="0" insetsBottom="6" insetsRight="0" />
+                        </Constraint>
+                      </Constraints>
+                      <SubComponents>
+                        <Component class="javax.swing.JTextArea" name="design_deskripsiArea">
+                          <Properties>
+                            <Property name="opaque" type="boolean" value="false" />
+                            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                              <Color blue="ff" green="ff" red="ff" type="rgb" />
+                            </Property>
+                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                              <Color blue="29" green="25" red="21" type="rgb" />
+                            </Property>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                              <Font name="Segoe UI" size="13" style="0" />
+                            </Property>
+                            <Property name="rows" type="int" value="4" />
+                            <Property name="columns" type="int" value="20" />
+                            <Property name="lineWrap" type="boolean" value="true" />
+                            <Property name="wrapStyleWord" type="boolean" value="true" />
+                            <Property name="editable" type="boolean" value="true" />
+                            <Property name="text" type="java.lang.String" value="" />
+                            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                              <Border info="org.netbeans.modules.form.compat2.border.EmptyBorderInfo">
+                                <EmptyBorder>
+                                  <Insets top="6" left="8" bottom="6" right="8" />
+                                </EmptyBorder>
+                              </Border>
+                            </Property>
+                          </Properties>
+                          <AuxValues>
+                            <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="(javax.swing.JTextArea) formComponents.get(&quot;root/0/0/0/1/9/0&quot;)" />
+                          </AuxValues>
+                        </Component>
+                      </SubComponents>
+                    </Container>
+                    <Component class="javax.swing.JLabel" name="design_component_0_0_0_1_10">
+                      <Properties>
+                        <Property name="opaque" type="boolean" value="false" />
+                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="f8" green="f6" red="f4" type="rgb" />
+                        </Property>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="29" green="25" red="21" type="rgb" />
+                        </Property>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="Segoe UI" size="13" style="1" />
+                        </Property>
+                        <Property name="text" type="java.lang.String" value="" />
+                        <Property name="horizontalAlignment" type="int" value="10" />
+                      </Properties>
+                      <AuxValues>
+                        <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="(javax.swing.JLabel) formComponents.get(&quot;root/0/0/0/1/10&quot;)" />
+                      </AuxValues>
+                      <Constraints>
+                        <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
+                          <GridBagConstraints gridX="0" gridY="5" gridWidth="1" gridHeight="1" fill="0" ipadX="0" ipadY="0" anchor="18" weightX="0.0" weightY="0.0" insetsTop="6" insetsLeft="0" insetsBottom="6" insetsRight="12" />
+                        </Constraint>
+                      </Constraints>
+                    </Component>
+                    <Container class="javax.swing.JPanel" name="design_component_0_0_0_1_11">
+                      <Properties>
+                        <Property name="opaque" type="boolean" value="false" />
+                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="f8" green="f6" red="f4" type="rgb" />
+                        </Property>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="29" green="25" red="21" type="rgb" />
+                        </Property>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="sansserif" size="12" style="0" />
+                        </Property>
+                      </Properties>
+                      <AuxValues>
+                        <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="(javax.swing.JPanel) formComponents.get(&quot;root/0/0/0/1/11&quot;)" />
+                      </AuxValues>
+                      <Constraints>
+                        <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout" value="org.netbeans.modules.form.compat2.layouts.DesignGridBagLayout$GridBagConstraintsDescription">
+                          <GridBagConstraints gridX="1" gridY="5" gridWidth="1" gridHeight="1" fill="2" ipadX="0" ipadY="0" anchor="18" weightX="1.0" weightY="0.0" insetsTop="6" insetsLeft="0" insetsBottom="6" insetsRight="0" />
+                        </Constraint>
+                      </Constraints>
+                      <Layout class="org.netbeans.modules.form.compat2.layouts.DesignFlowLayout">
+                        <Property name="alignment" type="int" value="2" />
+                        <Property name="hgap" type="int" value="8" />
+                        <Property name="vgap" type="int" value="0" />
+                      </Layout>
+                      <SubComponents>
+                        <Component class="javax.swing.JButton" name="design_component_0_0_0_1_11_0">
+                          <Properties>
+                            <Property name="opaque" type="boolean" value="false" />
+                            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                              <Color blue="ef" green="ec" red="e9" type="rgb" />
+                            </Property>
+                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                              <Color blue="29" green="25" red="21" type="rgb" />
+                            </Property>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                              <Font name="Segoe UI" size="13" style="1" />
+                            </Property>
+                            <Property name="text" type="java.lang.String" value="Bersihkan" />
+                            <Property name="focusPainted" type="boolean" value="false" />
+                            <Property name="borderPainted" type="boolean" value="false" />
+                            <Property name="horizontalAlignment" type="int" value="0" />
+                            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                              <Border info="org.netbeans.modules.form.compat2.border.EmptyBorderInfo">
+                                <EmptyBorder>
+                                  <Insets top="9" left="16" bottom="9" right="16" />
+                                </EmptyBorder>
+                              </Border>
+                            </Property>
+                          </Properties>
+                          <AuxValues>
+                            <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="(javax.swing.JButton) formComponents.get(&quot;root/0/0/0/1/11/0&quot;)" />
+                          </AuxValues>
+                        </Component>
+                        <Component class="javax.swing.JButton" name="design_component_0_0_0_1_11_1">
+                          <Properties>
+                            <Property name="opaque" type="boolean" value="false" />
+                            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                              <Color blue="6e" green="9f" red="e" type="rgb" />
+                            </Property>
+                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                              <Color blue="ff" green="ff" red="ff" type="rgb" />
+                            </Property>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                              <Font name="Segoe UI" size="13" style="1" />
+                            </Property>
+                            <Property name="text" type="java.lang.String" value="Kirim Laporan" />
+                            <Property name="focusPainted" type="boolean" value="false" />
+                            <Property name="borderPainted" type="boolean" value="false" />
+                            <Property name="horizontalAlignment" type="int" value="0" />
+                            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                              <Border info="org.netbeans.modules.form.compat2.border.EmptyBorderInfo">
+                                <EmptyBorder>
+                                  <Insets top="9" left="16" bottom="9" right="16" />
+                                </EmptyBorder>
+                              </Border>
+                            </Property>
+                          </Properties>
+                          <AuxValues>
+                            <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="(javax.swing.JButton) formComponents.get(&quot;root/0/0/0/1/11/1&quot;)" />
+                          </AuxValues>
+                        </Component>
+                      </SubComponents>
+                    </Container>
+                  </SubComponents>
+                </Container>
+              </SubComponents>
+            </Container>
+          </SubComponents>
+        </Container>
+        <Container class="javax.swing.JPanel" name="design_component_0_1">
+          <Properties>
+            <Property name="opaque" type="boolean" value="false" />
+            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="f8" green="f6" red="f4" type="rgb" />
+            </Property>
+            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+              <Color blue="29" green="25" red="21" type="rgb" />
+            </Property>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="sansserif" size="12" style="0" />
+            </Property>
+          </Properties>
+          <AuxValues>
+            <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="(javax.swing.JPanel) formComponents.get(&quot;root/0/1&quot;)" />
+          </AuxValues>
+          <Constraints>
+            <Constraint layoutClass="org.netbeans.modules.form.compat2.layoutsupport.JTabbedPaneSupportLayout" value="org.netbeans.modules.form.compat2.layoutsupport.JTabbedPaneSupportLayout$JTabbedPaneConstraintsDescription">
+              <JTabbedPaneConstraints tabName="Daftar &amp; Proses">
+                <Property name="tabTitle" type="java.lang.String" value="Daftar &amp; Proses" />
+              </JTabbedPaneConstraints>
+            </Constraint>
+          </Constraints>
+          <Layout class="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout">
+            <Property name="hgap" type="int" value="0" />
+            <Property name="vgap" type="int" value="0" />
+          </Layout>
+          <SubComponents>
+            <Container class="javax.swing.JPanel" name="design_component_0_1_0">
+              <Properties>
+                <Property name="opaque" type="boolean" value="true" />
+                <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                  <Color blue="ff" green="ff" red="ff" type="rgb" />
+                </Property>
+                <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                  <Color blue="29" green="25" red="21" type="rgb" />
+                </Property>
+                <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                  <Font name="sansserif" size="12" style="0" />
+                </Property>
+                <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                  <Border info="org.netbeans.modules.form.compat2.border.CompoundBorderInfo">
+                    <CompoundBorder>
+                      <Property name="outsideBorder" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                        <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
+                          <LineBorder roundedCorners="true" thickness="1">
+                            <Color blue="e6" green="e2" red="de" type="rgb" />
+                          </LineBorder>
+                        </Border>
+                      </Property>
+                      <Property name="insideBorder" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                        <Border info="org.netbeans.modules.form.compat2.border.EmptyBorderInfo">
+                          <EmptyBorder>
+                            <Insets top="16" left="18" bottom="16" right="18" />
+                          </EmptyBorder>
+                        </Border>
+                      </Property>
+                    </CompoundBorder>
+                  </Border>
+                </Property>
+              </Properties>
+              <AuxValues>
+                <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="(javax.swing.JPanel) formComponents.get(&quot;root/0/1/0&quot;)" />
+              </AuxValues>
+              <Constraints>
+                <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
+                  <BorderConstraints direction="Center" />
+                </Constraint>
+              </Constraints>
+              <Layout class="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout">
+                <Property name="hgap" type="int" value="0" />
+                <Property name="vgap" type="int" value="10" />
+              </Layout>
+              <SubComponents>
+                <Container class="javax.swing.JPanel" name="design_component_0_1_0_0">
+                  <Properties>
+                    <Property name="opaque" type="boolean" value="false" />
+                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                      <Color blue="f8" green="f6" red="f4" type="rgb" />
+                    </Property>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                      <Color blue="29" green="25" red="21" type="rgb" />
+                    </Property>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="sansserif" size="12" style="0" />
+                    </Property>
+                  </Properties>
+                  <AuxValues>
+                    <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="(javax.swing.JPanel) formComponents.get(&quot;root/0/1/0/0&quot;)" />
+                  </AuxValues>
+                  <Constraints>
+                    <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
+                      <BorderConstraints direction="North" />
+                    </Constraint>
+                  </Constraints>
+                  <Layout class="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout">
+                    <Property name="hgap" type="int" value="0" />
+                    <Property name="vgap" type="int" value="0" />
+                  </Layout>
+                  <SubComponents>
+                    <Container class="javax.swing.JPanel" name="design_component_0_1_0_0_0">
+                      <Properties>
+                        <Property name="opaque" type="boolean" value="false" />
+                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="f8" green="f6" red="f4" type="rgb" />
+                        </Property>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="29" green="25" red="21" type="rgb" />
+                        </Property>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="sansserif" size="12" style="0" />
+                        </Property>
+                      </Properties>
+                      <AuxValues>
+                        <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="(javax.swing.JPanel) formComponents.get(&quot;root/0/1/0/0/0&quot;)" />
+                      </AuxValues>
+                      <Constraints>
+                        <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
+                          <BorderConstraints direction="West" />
+                        </Constraint>
+                      </Constraints>
+                      <Layout class="org.netbeans.modules.form.compat2.layouts.DesignFlowLayout">
+                        <Property name="alignment" type="int" value="0" />
+                        <Property name="hgap" type="int" value="8" />
+                        <Property name="vgap" type="int" value="0" />
+                      </Layout>
+                      <SubComponents>
+                        <Component class="javax.swing.JLabel" name="design_component_0_1_0_0_0_0">
+                          <Properties>
+                            <Property name="opaque" type="boolean" value="false" />
+                            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                              <Color blue="f8" green="f6" red="f4" type="rgb" />
+                            </Property>
+                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                              <Color blue="29" green="25" red="21" type="rgb" />
+                            </Property>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                              <Font name="Segoe UI" size="13" style="1" />
+                            </Property>
+                            <Property name="text" type="java.lang.String" value="Filter Status" />
+                            <Property name="horizontalAlignment" type="int" value="10" />
+                          </Properties>
+                          <AuxValues>
+                            <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="(javax.swing.JLabel) formComponents.get(&quot;root/0/1/0/0/0/0&quot;)" />
+                          </AuxValues>
+                        </Component>
+                        <Component class="javax.swing.JComboBox" name="design_filterCombo">
+                          <Properties>
+                            <Property name="opaque" type="boolean" value="false" />
+                            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                              <Color blue="ff" green="ff" red="ff" type="rgb" />
+                            </Property>
+                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                              <Color blue="29" green="25" red="21" type="rgb" />
+                            </Property>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                              <Font name="Segoe UI" size="13" style="0" />
+                            </Property>
+                            <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+                              <StringArray count="4">
+                                <StringItem index="0" value="Semua" />
+                                <StringItem index="1" value="Baru" />
+                                <StringItem index="2" value="Diproses" />
+                                <StringItem index="3" value="Selesai" />
+                              </StringArray>
+                            </Property>
+                          </Properties>
+                          <AuxValues>
+                            <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="(javax.swing.JComboBox) formComponents.get(&quot;root/0/1/0/0/0/1&quot;)" />
+                          </AuxValues>
+                        </Component>
+                      </SubComponents>
+                    </Container>
+                    <Container class="javax.swing.JPanel" name="design_component_0_1_0_0_1">
+                      <Properties>
+                        <Property name="opaque" type="boolean" value="false" />
+                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="f8" green="f6" red="f4" type="rgb" />
+                        </Property>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="29" green="25" red="21" type="rgb" />
+                        </Property>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="sansserif" size="12" style="0" />
+                        </Property>
+                      </Properties>
+                      <AuxValues>
+                        <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="(javax.swing.JPanel) formComponents.get(&quot;root/0/1/0/0/1&quot;)" />
+                      </AuxValues>
+                      <Constraints>
+                        <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
+                          <BorderConstraints direction="East" />
+                        </Constraint>
+                      </Constraints>
+                      <Layout class="org.netbeans.modules.form.compat2.layouts.DesignFlowLayout">
+                        <Property name="alignment" type="int" value="2" />
+                        <Property name="hgap" type="int" value="8" />
+                        <Property name="vgap" type="int" value="0" />
+                      </Layout>
+                      <SubComponents>
+                        <Component class="javax.swing.JButton" name="design_component_0_1_0_0_1_0">
+                          <Properties>
+                            <Property name="opaque" type="boolean" value="false" />
+                            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                              <Color blue="6e" green="9f" red="e" type="rgb" />
+                            </Property>
+                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                              <Color blue="ff" green="ff" red="ff" type="rgb" />
+                            </Property>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                              <Font name="Segoe UI" size="13" style="1" />
+                            </Property>
+                            <Property name="text" type="java.lang.String" value="Proses" />
+                            <Property name="focusPainted" type="boolean" value="false" />
+                            <Property name="borderPainted" type="boolean" value="false" />
+                            <Property name="horizontalAlignment" type="int" value="0" />
+                            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                              <Border info="org.netbeans.modules.form.compat2.border.EmptyBorderInfo">
+                                <EmptyBorder>
+                                  <Insets top="9" left="16" bottom="9" right="16" />
+                                </EmptyBorder>
+                              </Border>
+                            </Property>
+                          </Properties>
+                          <AuxValues>
+                            <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="(javax.swing.JButton) formComponents.get(&quot;root/0/1/0/0/1/0&quot;)" />
+                          </AuxValues>
+                        </Component>
+                        <Component class="javax.swing.JButton" name="design_component_0_1_0_0_1_1">
+                          <Properties>
+                            <Property name="opaque" type="boolean" value="false" />
+                            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                              <Color blue="ef" green="ec" red="e9" type="rgb" />
+                            </Property>
+                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                              <Color blue="29" green="25" red="21" type="rgb" />
+                            </Property>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                              <Font name="Segoe UI" size="13" style="1" />
+                            </Property>
+                            <Property name="text" type="java.lang.String" value="Lihat / Cetak" />
+                            <Property name="focusPainted" type="boolean" value="false" />
+                            <Property name="borderPainted" type="boolean" value="false" />
+                            <Property name="horizontalAlignment" type="int" value="0" />
+                            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                              <Border info="org.netbeans.modules.form.compat2.border.EmptyBorderInfo">
+                                <EmptyBorder>
+                                  <Insets top="9" left="16" bottom="9" right="16" />
+                                </EmptyBorder>
+                              </Border>
+                            </Property>
+                          </Properties>
+                          <AuxValues>
+                            <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="(javax.swing.JButton) formComponents.get(&quot;root/0/1/0/0/1/1&quot;)" />
+                          </AuxValues>
+                        </Component>
+                        <Component class="javax.swing.JButton" name="design_component_0_1_0_0_1_2">
+                          <Properties>
+                            <Property name="opaque" type="boolean" value="false" />
+                            <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                              <Color blue="ef" green="ec" red="e9" type="rgb" />
+                            </Property>
+                            <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                              <Color blue="29" green="25" red="21" type="rgb" />
+                            </Property>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                              <Font name="Segoe UI" size="13" style="1" />
+                            </Property>
+                            <Property name="text" type="java.lang.String" value="Muat Ulang" />
+                            <Property name="focusPainted" type="boolean" value="false" />
+                            <Property name="borderPainted" type="boolean" value="false" />
+                            <Property name="horizontalAlignment" type="int" value="0" />
+                            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                              <Border info="org.netbeans.modules.form.compat2.border.EmptyBorderInfo">
+                                <EmptyBorder>
+                                  <Insets top="9" left="16" bottom="9" right="16" />
+                                </EmptyBorder>
+                              </Border>
+                            </Property>
+                          </Properties>
+                          <AuxValues>
+                            <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="(javax.swing.JButton) formComponents.get(&quot;root/0/1/0/0/1/2&quot;)" />
+                          </AuxValues>
+                        </Component>
+                      </SubComponents>
+                    </Container>
+                  </SubComponents>
+                </Container>
+                <Container class="javax.swing.JScrollPane" name="design_component_0_1_0_1">
+                  <Properties>
+                    <Property name="opaque" type="boolean" value="false" />
+                    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                      <Color blue="f8" green="f6" red="f4" type="rgb" />
+                    </Property>
+                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                      <Color blue="29" green="25" red="21" type="rgb" />
+                    </Property>
+                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                      <Font name="sansserif" size="12" style="0" />
+                    </Property>
+                    <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+                      <Border info="org.netbeans.modules.form.compat2.border.EmptyBorderInfo">
+                        <EmptyBorder>
+                          <Insets top="0" left="0" bottom="0" right="0" />
+                        </EmptyBorder>
+                      </Border>
+                    </Property>
+                  </Properties>
+                  <AuxValues>
+                    <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="(javax.swing.JScrollPane) formComponents.get(&quot;root/0/1/0/1&quot;)" />
+                  </AuxValues>
+                  <Constraints>
+                    <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
+                      <BorderConstraints direction="Center" />
+                    </Constraint>
+                  </Constraints>
+                  <SubComponents>
+                    <Component class="javax.swing.JTable" name="design_insidenTable">
+                      <Properties>
+                        <Property name="opaque" type="boolean" value="true" />
+                        <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="ff" green="ff" red="ff" type="rgb" />
+                        </Property>
+                        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                          <Color blue="24" green="23" red="23" type="rgb" />
+                        </Property>
+                        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                          <Font name="Segoe UI" size="13" style="0" />
+                        </Property>
+                        <Property name="rowHeight" type="int" value="30" />
+                        <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
+                          <Table columnCount="8" rowCount="0">
+                            <Column editable="false" title="Nomor" type="java.lang.Object" />
+                            <Column editable="false" title="Tgl Terbit" type="java.lang.Object" />
+                            <Column editable="false" title="Pelapor" type="java.lang.Object" />
+                            <Column editable="false" title="Lokasi" type="java.lang.Object" />
+                            <Column editable="false" title="Waktu Kejadian" type="java.lang.Object" />
+                            <Column editable="false" title="Status" type="java.lang.Object" />
+                            <Column editable="false" title="Ditangani Oleh" type="java.lang.Object" />
+                            <Column editable="false" title="Catatan" type="java.lang.Object" />
+                          </Table>
+                        </Property>
+                      </Properties>
+                      <AuxValues>
+                        <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="(javax.swing.JTable) formComponents.get(&quot;root/0/1/0/1/0&quot;)" />
+                      </AuxValues>
+                    </Component>
+                  </SubComponents>
+                </Container>
+              </SubComponents>
+            </Container>
+          </SubComponents>
+        </Container>
+      </SubComponents>
+    </Container>
+  </SubComponents>
+</Form>

@@ -1,15 +1,3 @@
--- ============================================================
--- I-HSSE Safety Induction - Database MySQL/MariaDB (XAMPP)
--- Database : ihsse_db
--- User     : root (tanpa password, default XAMPP)
--- ============================================================
--- Jalankan dari phpMyAdmin (tab Import) atau:
---   C:\xampp\mysql\bin\mysql.exe -u root < database\ihsse_db.sql
---
--- PERHATIAN: script ini membuat ulang tabel dan mengisi data awal.
--- Semua data lama di database ihsse_db akan dihapus.
--- ============================================================
-
 CREATE DATABASE IF NOT EXISTS ihsse_db
     CHARACTER SET utf8mb4
     COLLATE utf8mb4_unicode_ci;

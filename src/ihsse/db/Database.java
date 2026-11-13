@@ -97,6 +97,10 @@ public final class Database {
         return USER;
     }
 
+    public static String getPassword() {
+        return PASSWORD;
+    }
+
     /**
      * Menjalankan beberapa operasi DAO dalam satu transaksi.
      */

@@ -2,10 +2,10 @@ package ihsse.service;
 
 import ihsse.dao.DenahDao;
 import ihsse.dao.InformasiDao;
-import ihsse.dao.VideoDao;
 import ihsse.model.DenahGedung;
 import ihsse.model.InformasiHSSE;
 import ihsse.model.VideoTutorial;
+import ihsse.orm.dao.VideoHibernateDao;
 import ihsse.util.Validasi;
 
 import java.util.List;
@@ -17,7 +17,7 @@ import java.util.List;
 public class InformasiService {
 
     private final InformasiDao informasiDao = new InformasiDao();
-    private final VideoDao videoDao = new VideoDao();
+    private final VideoHibernateDao videoDao = new VideoHibernateDao();
     private final DenahDao denahDao = new DenahDao();
 
     public void tambahInformasi(InformasiHSSE informasi) {

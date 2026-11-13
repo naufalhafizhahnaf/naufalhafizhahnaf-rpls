@@ -1,160 +1,78 @@
 package ihsse.gui;
 
-import ihsse.dao.AdminDao;
 import ihsse.db.Database;
 import ihsse.model.Admin;
+import ihsse.orm.dao.AdminHibernateDao;
 
-import javax.swing.Box;
-import javax.swing.BoxLayout;
-import javax.swing.JCheckBox;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JPasswordField;
-import javax.swing.JTextField;
-import javax.swing.SwingConstants;
+import javax.swing.border.CompoundBorder;
 import javax.swing.border.EmptyBorder;
-import java.awt.BorderLayout;
-import java.awt.Color;
+import javax.swing.border.LineBorder;
 import java.awt.Cursor;
 import java.awt.Dimension;
-import java.awt.Font;
-import java.awt.GradientPaint;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
-import java.awt.Insets;
-import java.awt.RenderingHints;
 import java.awt.Toolkit;
 import java.util.Arrays;
 
 /**
  * Halaman login admin.
+ *
+ * <p>Form ini dibuat dengan NetBeans GUI Builder, sehingga memiliki pasangan
+ * {@code LoginFrame.java} + {@code LoginFrame.form} dan bisa dibuka lewat
+ * tab <b>Design</b> di NetBeans.</p>
+ *
+ * <p>Login memakai Hibernate ORM; modul lain tetap memakai JDBC.</p>
  */
-public class LoginFrame extends JFrame {
+public class LoginFrame extends javax.swing.JFrame {
 
-    private final AdminDao adminDao = new AdminDao();
-    private final JTextField usernameField = Theme.textField();
-    private final JPasswordField passwordField = Theme.passwordField();
-    private final JLabel statusLabel = new JLabel(" ", SwingConstants.CENTER);
+    /** Login memakai Hibernate ORM; modul lain tetap memakai JDBC. */
+    private final AdminHibernateDao adminDao = new AdminHibernateDao();
 
+    /** Creates new form LoginFrame */
     public LoginFrame() {
-        setTitle("I-HSSE Safety Induction - Login Admin");
-        setDefaultCloseOperation(EXIT_ON_CLOSE);
-        Dimension layar = Toolkit.getDefaultToolkit().getScreenSize();
-        setSize(Math.min(480, layar.width - 60), Math.min(610, layar.height - 80));
-        setResizable(false);
-        setLocationRelativeTo(null);
-
-        JPanel root = new JPanel(new BorderLayout());
-        root.setBackground(Theme.CARD);
-        setContentPane(root);
-
-        root.add(buatHeader(), BorderLayout.NORTH);
-        root.add(buatForm(), BorderLayout.CENTER);
-
+        initComponents();
+        terapkanTema();
+        aturUkuran();
         cekDatabase();
     }
 
-    private JPanel buatHeader() {
-        JPanel header = new GradientPanel();
-        header.setPreferredSize(new Dimension(0, 205));
-        header.setLayout(new BoxLayout(header, BoxLayout.Y_AXIS));
-        header.setBorder(new EmptyBorder(38, 40, 28, 40));
-
-        JLabel logo = new JLabel("I-HSSE");
-        logo.setFont(new Font("Segoe UI", Font.BOLD, 42));
-        logo.setForeground(Color.WHITE);
-        logo.setAlignmentX(LEFT_ALIGNMENT);
-
-        JLabel judul = new JLabel("Safety Induction");
-        judul.setFont(new Font("Segoe UI", Font.PLAIN, 20));
-        judul.setForeground(new Color(214, 235, 228));
-        judul.setAlignmentX(LEFT_ALIGNMENT);
-
-        JLabel kampus = new JLabel("Universitas Gunadarma Kampus J6");
-        kampus.setFont(Theme.FONT);
-        kampus.setForeground(new Color(180, 205, 220));
-        kampus.setAlignmentX(LEFT_ALIGNMENT);
-
-        header.add(logo);
-        header.add(Box.createVerticalStrut(4));
-        header.add(judul);
-        header.add(Box.createVerticalStrut(10));
-        header.add(kampus);
-        return header;
+    private void aturUkuran() {
+        Dimension layar = Toolkit.getDefaultToolkit().getScreenSize();
+        setSize(Math.min(480, layar.width - 60), Math.min(610, layar.height - 80));
+        setLocationRelativeTo(null);
     }
 
-    private JPanel buatForm() {
-        JPanel wrapper = new JPanel(new GridBagLayout());
-        wrapper.setBackground(Theme.CARD);
-        wrapper.setBorder(new EmptyBorder(24, 42, 28, 42));
+    private void terapkanTema() {
+        headerPanel.setPreferredSize(new Dimension(0, 205));
 
-        JPanel form = new JPanel(new GridBagLayout());
-        form.setOpaque(false);
+        usernameField.setFont(Theme.FONT);
+        usernameField.setBorder(new CompoundBorder(
+                new LineBorder(Theme.BORDER, 1, true),
+                new EmptyBorder(7, 9, 7, 9)));
+        passwordField.setFont(Theme.FONT);
+        passwordField.setBorder(new CompoundBorder(
+                new LineBorder(Theme.BORDER, 1, true),
+                new EmptyBorder(7, 9, 7, 9)));
 
-        GridBagConstraints gbc = new GridBagConstraints();
-        gbc.gridx = 0;
-        gbc.weightx = 1;
-        gbc.fill = GridBagConstraints.HORIZONTAL;
-        gbc.insets = new Insets(0, 0, 4, 0);
+        tampilPasswordCheckBox.setForeground(Theme.MUTED);
+        tampilPasswordCheckBox.setFont(Theme.FONT);
+        tampilPasswordCheckBox.setOpaque(false);
+        tampilPasswordCheckBox.setFocusPainted(false);
+        tampilPasswordCheckBox.addActionListener(e -> passwordField.setEchoChar(
+                tampilPasswordCheckBox.isSelected() ? (char) 0 : '\u2022'));
 
-        JLabel heading = new JLabel("Masuk sebagai Admin");
-        heading.setFont(new Font("Segoe UI", Font.BOLD, 18));
-        heading.setForeground(Theme.TEXT);
-        gbc.gridy = 0;
-        gbc.insets = new Insets(0, 0, 18, 0);
-        form.add(heading, gbc);
-
-        gbc.insets = new Insets(0, 0, 4, 0);
-        gbc.gridy = 1;
-        form.add(Theme.bold("Username"), gbc);
-        gbc.gridy = 2;
-        gbc.insets = new Insets(0, 0, 14, 0);
-        form.add(usernameField, gbc);
-
-        gbc.insets = new Insets(0, 0, 4, 0);
-        gbc.gridy = 3;
-        form.add(Theme.bold("Password"), gbc);
-        gbc.gridy = 4;
-        gbc.insets = new Insets(0, 0, 8, 0);
-        form.add(passwordField, gbc);
-
-        JCheckBox tampilPassword = new JCheckBox("Tampilkan password");
-        tampilPassword.setOpaque(false);
-        tampilPassword.setFont(Theme.FONT);
-        tampilPassword.setForeground(Theme.MUTED);
-        tampilPassword.setFocusPainted(false);
-        tampilPassword.addActionListener(e -> passwordField.setEchoChar(
-                tampilPassword.isSelected() ? (char) 0 : '\u2022'));
-        gbc.gridy = 5;
-        gbc.insets = new Insets(0, 0, 16, 0);
-        form.add(tampilPassword, gbc);
-
-        javax.swing.JButton login = Theme.primaryButton("Masuk");
-        login.setPreferredSize(new Dimension(0, 42));
-        login.addActionListener(e -> login());
-        gbc.gridy = 6;
-        gbc.insets = new Insets(0, 0, 12, 0);
-        form.add(login, gbc);
-        getRootPane().setDefaultButton(login);
+        loginButton.setFont(Theme.FONT_BOLD);
+        loginButton.setBackground(Theme.ACCENT);
+        loginButton.setForeground(java.awt.Color.WHITE);
+        loginButton.setFocusPainted(false);
+        loginButton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        loginButton.setPreferredSize(new Dimension(0, 42));
+        loginButton.addActionListener(e -> login());
+        getRootPane().setDefaultButton(loginButton);
 
         statusLabel.setFont(Theme.FONT_SMALL);
         statusLabel.setForeground(Theme.MUTED);
-        gbc.gridy = 7;
-        gbc.insets = new Insets(0, 0, 10, 0);
-        form.add(statusLabel, gbc);
 
-        JLabel hint = new JLabel("Login default: admin / admin123", SwingConstants.CENTER);
-        hint.setFont(Theme.FONT_SMALL);
-        hint.setForeground(Theme.MUTED);
-        gbc.gridy = 8;
-        gbc.insets = new Insets(0, 0, 0, 0);
-        form.add(hint, gbc);
-
-        wrapper.add(form);
-        return wrapper;
+        hintLabel.setFont(Theme.FONT_SMALL);
+        hintLabel.setForeground(Theme.MUTED);
     }
 
     private void cekDatabase() {
@@ -202,19 +120,194 @@ public class LoginFrame extends JFrame {
         }
     }
 
-    private static final class GradientPanel extends JPanel {
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
-        @Override
-        protected void paintComponent(Graphics graphics) {
-            Graphics2D g2 = (Graphics2D) graphics.create();
-            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
-                    RenderingHints.VALUE_ANTIALIAS_ON);
-            GradientPaint paint = new GradientPaint(
-                    0, 0, new Color(10, 31, 51),
-                    getWidth(), getHeight(), new Color(16, 91, 94));
-            g2.setPaint(paint);
-            g2.fillRect(0, 0, getWidth(), getHeight());
-            g2.dispose();
-        }
-    }
+        headerPanel = new ihsse.gui.GradientPanel();
+        logoLabel = new javax.swing.JLabel();
+        judulLabel = new javax.swing.JLabel();
+        kampusLabel = new javax.swing.JLabel();
+        formPanel = new javax.swing.JPanel();
+        headingLabel = new javax.swing.JLabel();
+        usernameLabel = new javax.swing.JLabel();
+        usernameField = new javax.swing.JTextField();
+        passwordLabel = new javax.swing.JLabel();
+        passwordField = new javax.swing.JPasswordField();
+        tampilPasswordCheckBox = new javax.swing.JCheckBox();
+        loginButton = new javax.swing.JButton();
+        statusLabel = new javax.swing.JLabel();
+        hintLabel = new javax.swing.JLabel();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("I-HSSE Safety Induction - Login Admin");
+        setResizable(false);
+
+        headerPanel.setLayout(new java.awt.GridBagLayout());
+
+        logoLabel.setFont(new java.awt.Font("Segoe UI", 1, 42)); // NOI18N
+        logoLabel.setForeground(new java.awt.Color(255, 255, 255));
+        logoLabel.setText("I-HSSE");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(38, 40, 2, 40);
+        headerPanel.add(logoLabel, gridBagConstraints);
+
+        judulLabel.setFont(new java.awt.Font("Segoe UI", 0, 20)); // NOI18N
+        judulLabel.setForeground(new java.awt.Color(214, 235, 228));
+        judulLabel.setText("Safety Induction");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 40, 10, 40);
+        headerPanel.add(judulLabel, gridBagConstraints);
+
+        kampusLabel.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        kampusLabel.setForeground(new java.awt.Color(180, 205, 220));
+        kampusLabel.setText("Universitas Gunadarma Kampus J6");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 40, 28, 40);
+        headerPanel.add(kampusLabel, gridBagConstraints);
+
+        getContentPane().add(headerPanel, java.awt.BorderLayout.NORTH);
+
+        formPanel.setBackground(new java.awt.Color(255, 255, 255));
+        formPanel.setLayout(new java.awt.GridBagLayout());
+
+        headingLabel.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        headingLabel.setForeground(new java.awt.Color(33, 37, 41));
+        headingLabel.setText("Masuk sebagai Admin");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(24, 42, 16, 42);
+        formPanel.add(headingLabel, gridBagConstraints);
+
+        usernameLabel.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        usernameLabel.setForeground(new java.awt.Color(33, 37, 41));
+        usernameLabel.setText("Username");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 42, 4, 42);
+        formPanel.add(usernameLabel, gridBagConstraints);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 42, 14, 42);
+        formPanel.add(usernameField, gridBagConstraints);
+
+        passwordLabel.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        passwordLabel.setForeground(new java.awt.Color(33, 37, 41));
+        passwordLabel.setText("Password");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 42, 4, 42);
+        formPanel.add(passwordLabel, gridBagConstraints);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 4;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 42, 8, 42);
+        formPanel.add(passwordField, gridBagConstraints);
+
+        tampilPasswordCheckBox.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        tampilPasswordCheckBox.setForeground(new java.awt.Color(108, 117, 125));
+        tampilPasswordCheckBox.setText("Tampilkan password");
+        tampilPasswordCheckBox.setFocusPainted(false);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 5;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 42, 16, 42);
+        formPanel.add(tampilPasswordCheckBox, gridBagConstraints);
+
+        loginButton.setText("Masuk");
+        loginButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                loginButtonActionPerformed(evt);
+            }
+        });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 6;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 42, 12, 42);
+        formPanel.add(loginButton, gridBagConstraints);
+
+        statusLabel.setFont(new java.awt.Font("Segoe UI", 0, 11)); // NOI18N
+        statusLabel.setForeground(new java.awt.Color(108, 117, 125));
+        statusLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 7;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 42, 10, 42);
+        formPanel.add(statusLabel, gridBagConstraints);
+
+        hintLabel.setFont(new java.awt.Font("Segoe UI", 0, 11)); // NOI18N
+        hintLabel.setForeground(new java.awt.Color(108, 117, 125));
+        hintLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        hintLabel.setText("Login default: admin / admin123");
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 8;
+        gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        gridBagConstraints.weightx = 1.0;
+        gridBagConstraints.insets = new java.awt.Insets(0, 42, 24, 42);
+        formPanel.add(hintLabel, gridBagConstraints);
+
+        getContentPane().add(formPanel, java.awt.BorderLayout.CENTER);
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void loginButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_loginButtonActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_loginButtonActionPerformed
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel formPanel;
+    private ihsse.gui.GradientPanel headerPanel;
+    private javax.swing.JLabel headingLabel;
+    private javax.swing.JLabel hintLabel;
+    private javax.swing.JLabel judulLabel;
+    private javax.swing.JLabel kampusLabel;
+    private javax.swing.JButton loginButton;
+    private javax.swing.JLabel logoLabel;
+    private javax.swing.JPasswordField passwordField;
+    private javax.swing.JLabel passwordLabel;
+    private javax.swing.JLabel statusLabel;
+    private javax.swing.JCheckBox tampilPasswordCheckBox;
+    private javax.swing.JTextField usernameField;
+    private javax.swing.JLabel usernameLabel;
+    // End of variables declaration//GEN-END:variables
 }

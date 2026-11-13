@@ -1,16 +1,22 @@
 # I-HSSE Safety Induction Universitas Gunadarma J6
 
 Aplikasi desktop **Java Swing** untuk pengelolaan HSSE (Health, Security, Safety,
-Environment) kampus J6. Data disimpan di **MySQL/MariaDB XAMPP** melalui JDBC.
+Environment) kampus J6. Data disimpan di **MySQL/MariaDB XAMPP**.
 
-Versi ini menggantikan demo console lama: seluruh proses bisnis dijalankan dari
-GUI dan data tidak lagi disimpan di memori.
+Versi ini memakai **dua jalur akses database**:
+
+- **JDBC** (`java.sql` + `mysql-connector-j`) untuk sebagian besar DAO.
+- **Hibernate ORM** untuk modul **login admin** dan **CRUD video tutorial**
+  (`ihsse.orm.*`).
+
+Build dapat dilakukan dengan **Maven** (`pom.xml`) atau **Ant** (`build.xml`).
 
 ---
 
 ## Fitur
 
-1. **Login admin** dari tabel `admin` (password di-hash SHA-256).
+1. **Login admin** dari tabel `admin` (password di-hash SHA-256) memakai
+   **Hibernate ORM**.
 2. **Dashboard** berisi ringkasan pengunjung, visitor pass, sertifikat, inspeksi,
    dan status insiden.
 3. **Informasi HSSE** — CRUD untuk:
@@ -34,9 +40,12 @@ GUI dan data tidak lagi disimpan di memori.
 ## Kebutuhan
 
 - **JDK 11 / 17 / 21** (project dikonfigurasi `javac.source=11`)
-- **NetBeans 17** (project Java with Ant)
+- **NetBeans 17** (project Java with Ant) **atau** Maven
 - **XAMPP** dengan MySQL/MariaDB berjalan di port **3306**
 - Driver **mysql-connector-j-8.3.0.jar** (sudah disertakan di folder `lib/`)
+- **Hibernate ORM 6.2.13** beserta dependency transitifnya (sudah disertakan di `lib/`)
+- **Maven** (opsional; NetBeans 17 menyertakan Maven di
+  `C:\Program Files\NetBeans-17\netbeans\java\maven\bin\mvn.cmd`)
 
 ---
 
@@ -84,12 +93,19 @@ Password disimpan sebagai hash SHA-256 di tabel `admin`.
 build.bat
 ```
 
-Atau manual:
+Atau dengan **Maven** (sekaligus menyalin dependency ke `lib/`):
+
+```bat
+mvn clean package
+java -cp "target\classes;lib\*" ihsse.gui.GuiMain
+```
+
+Atau manual dengan Ant/javac:
 
 ```bat
 dir /s /b src\*.java > sources.txt
-javac --release 11 -encoding UTF-8 -cp lib\mysql-connector-j-8.3.0.jar -d build\classes @sources.txt
-java -cp "build\classes;lib\mysql-connector-j-8.3.0.jar" ihsse.gui.GuiMain
+javac --release 11 -encoding UTF-8 -cp "lib\*" -d build\classes @sources.txt
+java -cp "build\classes;lib\*" ihsse.gui.GuiMain
 ```
 
 ---
@@ -156,6 +172,14 @@ I-HSSE-SafetyInduction/
 │   ├── main/
 │   │   └── Main.java             # launcher kompatibilitas ke GuiMain
 │   ├── model/                    # model OOP (abstract, inheritance, enum)
+│   ├── orm/                      # integrasi Hibernate ORM
+│   │   ├── HibernateUtil.java    # SessionFactory + baca db.properties
+│   │   ├── dao/
+│   │   │   ├── AdminHibernateDao.java
+│   │   │   └── VideoHibernateDao.java
+│   │   └── entity/
+│   │       ├── AdminEntity.java  # entity tabel admin
+│   │       └── VideoEntity.java  # entity tabel video_tutorial
 │   ├── service/                  # logika bisnis + transaksi
 │   │   ├── InduksiService.java
 │   │   ├── InformasiService.java
@@ -172,6 +196,9 @@ I-HSSE-SafetyInduction/
 │       ├── Penomoran.java
 │       └── Validasi.java
 ├── build.bat
+├── build.xml
+├── pom.xml                       # build Maven + dependency JDBC/Hibernate
+├── hibernate.cfg.xml             # konfigurasi Hibernate
 ├── setup_database.bat
 ├── db.properties
 └── README.md
@@ -241,3 +268,5 @@ inspeksi, dan alur status insiden. Data uji dibersihkan otomatis.
 - `CODE_LENGKAP.md` berisi kompilasi source terbaru.
 - `demo-output.txt` adalah output demo console lama dan tidak dipakai lagi.
 - Aplikasi ini dibuat untuk tugas Praktikum Rekayasa Perangkat Lunak 2.
+- Arsitektur persistence bersifat **hybrid**: login admin dan CRUD video tutorial
+  memakai Hibernate, modul lain memakai JDBC. Keduanya memakai driver MySQL yang sama.

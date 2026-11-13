@@ -1,6 +1,5 @@
 package ihsse.tools;
 
-import ihsse.dao.AdminDao;
 import ihsse.gui.InduksiPanel;
 import ihsse.gui.InformasiPanel;
 import ihsse.gui.InsidenPanel;
@@ -10,6 +9,7 @@ import ihsse.gui.MainFrame;
 import ihsse.gui.PengunjungPanel;
 import ihsse.gui.Theme;
 import ihsse.model.Admin;
+import ihsse.orm.dao.AdminHibernateDao;
 import ihsse.service.InduksiService;
 import ihsse.service.InformasiService;
 import ihsse.service.InsidenService;
@@ -28,7 +28,7 @@ public final class GuiSmokeTest {
 
     public static void main(String[] args) throws Exception {
         Theme.install();
-        Admin admin = new AdminDao().login("admin", "admin123");
+        Admin admin = new AdminHibernateDao().login("admin", "admin123");
         if (admin == null) {
             throw new IllegalStateException("Login admin gagal.");
         }
