@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport name="VisitorPassReport" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="30" rightMargin="30" topMargin="30" bottomMargin="30">
+	<style name="Base" default="true" fontName="DejaVu Sans" fontSize="10" bold="false" italic="false" underline="false" strikeThrough="false"/>
+	<style name="Judul" fontName="DejaVu Sans" fontSize="18" bold="true" forecolor="#1F4E79"/>
+	<style name="Label" fontName="DejaVu Sans" fontSize="10" bold="true" forecolor="#555555"/>
+	<style name="Nilai" fontName="DejaVu Sans" fontSize="10" forecolor="#222222"/>
+	<style name="Kaki" fontName="DejaVu Sans" fontSize="9" italic="true" forecolor="#666666"/>
+	<parameter name="judul" class="java.lang.String"/>
+	<parameter name="nomorDokumen" class="java.lang.String"/>
+	<parameter name="tanggalTerbit" class="java.lang.String"/>
+	<parameter name="diterbitkanOleh" class="java.lang.String"/>
+	<parameter name="catatanKaki" class="java.lang.String"/>
+	<field name="namaPengunjung" class="java.lang.String"/>
+	<field name="nomorIdentitas" class="java.lang.String"/>
+	<field name="instansi" class="java.lang.String"/>
+	<field name="tujuanKunjungan" class="java.lang.String"/>
+	<field name="areaTujuan" class="java.lang.String"/>
+	<field name="tanggalKunjungan" class="java.lang.String"/>
+	<field name="jamMasuk" class="java.lang.String"/>
+	<field name="berlakuSampai" class="java.lang.String"/>
+	<field name="statusPass" class="java.lang.String"/>
+	<title height="78">
+		<element kind="rectangle" x="0" y="0" width="535" height="64" backcolor="#1F4E79">
+			<pen lineWidth="0.0"/>
+		</element>
+		<element kind="staticText" x="16" y="10" width="503" height="24" fontSize="17.0" bold="true" forecolor="#FFFFFF" hTextAlign="Center" style="Base">
+			<text><![CDATA[I-HSSE SAFETY INDUCTION]]></text>
+		</element>
+		<element kind="staticText" x="16" y="34" width="503" height="18" fontSize="10.0" forecolor="#DCE6F1" hTextAlign="Center" style="Base">
+			<text><![CDATA[Universitas Gunadarma - Kampus J6]]></text>
+		</element>
+	</title>
+	<pageHeader height="78">
+		<element kind="textField" x="0" y="0" width="535" height="28" hTextAlign="Center" style="Judul" blankWhenNull="true">
+			<expression><![CDATA[$P{judul}]]></expression>
+		</element>
+		<element kind="line" x="0" y="32" width="535" height="1" forecolor="#1F4E79"/>
+		<element kind="staticText" x="0" y="40" width="120" height="16" style="Label">
+			<text><![CDATA[Nomor Dokumen]]></text>
+		</element>
+		<element kind="textField" x="125" y="40" width="180" height="16" style="Nilai" blankWhenNull="true">
+			<expression><![CDATA[$P{nomorDokumen}]]></expression>
+		</element>
+		<element kind="staticText" x="315" y="40" width="85" height="16" style="Label">
+			<text><![CDATA[Tanggal Terbit]]></text>
+		</element>
+		<element kind="textField" x="400" y="40" width="135" height="16" style="Nilai" blankWhenNull="true">
+			<expression><![CDATA[$P{tanggalTerbit}]]></expression>
+		</element>
+		<element kind="staticText" x="0" y="58" width="120" height="16" style="Label">
+			<text><![CDATA[Diterbitkan Oleh]]></text>
+		</element>
+		<element kind="textField" x="125" y="58" width="410" height="16" style="Nilai" blankWhenNull="true">
+			<expression><![CDATA[$P{diterbitkanOleh}]]></expression>
+		</element>
+	</pageHeader>
+	<detail>
+		<band height="300">
+			<element kind="staticText" x="0" y="0" width="150" height="18" style="Label"><text><![CDATA[Nama Pengunjung]]></text></element>
+			<element kind="textField" x="155" y="0" width="380" height="18" style="Nilai" blankWhenNull="true"><expression><![CDATA[$F{namaPengunjung}]]></expression></element>
+
+			<element kind="staticText" x="0" y="30" width="150" height="18" style="Label"><text><![CDATA[Nomor Identitas]]></text></element>
+			<element kind="textField" x="155" y="30" width="380" height="18" style="Nilai" blankWhenNull="true"><expression><![CDATA[$F{nomorIdentitas}]]></expression></element>
+
+			<element kind="staticText" x="0" y="60" width="150" height="18" style="Label"><text><![CDATA[Instansi]]></text></element>
+			<element kind="textField" x="155" y="60" width="380" height="18" style="Nilai" blankWhenNull="true"><expression><![CDATA[$F{instansi}]]></expression></element>
+
+			<element kind="staticText" x="0" y="90" width="150" height="18" style="Label"><text><![CDATA[Tujuan Kunjungan]]></text></element>
+			<element kind="textField" x="155" y="90" width="380" height="18" style="Nilai" textAdjust="StretchHeight" blankWhenNull="true"><expression><![CDATA[$F{tujuanKunjungan}]]></expression></element>
+
+			<element kind="staticText" x="0" y="120" width="150" height="18" style="Label"><text><![CDATA[Area Tujuan]]></text></element>
+			<element kind="textField" x="155" y="120" width="380" height="18" style="Nilai" blankWhenNull="true"><expression><![CDATA[$F{areaTujuan}]]></expression></element>
+
+			<element kind="staticText" x="0" y="150" width="150" height="18" style="Label"><text><![CDATA[Tanggal Kunjungan]]></text></element>
+			<element kind="textField" x="155" y="150" width="380" height="18" style="Nilai" blankWhenNull="true"><expression><![CDATA[$F{tanggalKunjungan}]]></expression></element>
+
+			<element kind="staticText" x="0" y="180" width="150" height="18" style="Label"><text><![CDATA[Jam Masuk]]></text></element>
+			<element kind="textField" x="155" y="180" width="380" height="18" style="Nilai" blankWhenNull="true"><expression><![CDATA[$F{jamMasuk}]]></expression></element>
+
+			<element kind="staticText" x="0" y="210" width="150" height="18" style="Label"><text><![CDATA[Berlaku Sampai]]></text></element>
+			<element kind="textField" x="155" y="210" width="380" height="18" style="Nilai" blankWhenNull="true"><expression><![CDATA[$F{berlakuSampai}]]></expression></element>
+
+			<element kind="staticText" x="0" y="240" width="150" height="18" style="Label"><text><![CDATA[Status Pass]]></text></element>
+			<element kind="textField" x="155" y="240" width="380" height="18" bold="true" forecolor="#1F7A3D" blankWhenNull="true"><expression><![CDATA[$F{statusPass}]]></expression></element>
+
+			<element kind="line" x="0" y="272" width="535" height="1" forecolor="#CCCCCC"/>
+		</band>
+	</detail>
+	<pageFooter height="34">
+		<element kind="line" x="0" y="2" width="535" height="1" forecolor="#CCCCCC"/>
+		<element kind="textField" x="0" y="8" width="455" height="16" style="Kaki" blankWhenNull="true">
+			<expression><![CDATA[$P{catatanKaki}]]></expression>
+		</element>
+		<element kind="textField" x="460" y="8" width="75" height="16" hTextAlign="Right" style="Kaki">
+			<expression><![CDATA["Hal. " + String.valueOf($V{PAGE_NUMBER})]]></expression>
+		</element>
+	</pageFooter>
+</jasperReport>

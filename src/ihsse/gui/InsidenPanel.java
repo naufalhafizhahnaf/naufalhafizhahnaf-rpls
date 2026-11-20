@@ -3,6 +3,7 @@ package ihsse.gui;
 import ihsse.model.Admin;
 import ihsse.model.LaporanInsiden;
 import ihsse.model.StatusInsiden;
+import ihsse.report.LaporanFactory;
 import ihsse.service.InsidenService;
 
 import javax.swing.JButton;
@@ -277,8 +278,7 @@ public class InsidenPanel extends JPanel implements Refreshable {
                     laporan.getNomorDokumen(), statusBaru, catatan.getText(), admin);
             loadInsiden();
             onChange.run();
-            DokumenPreviewDialog.show(this,
-                    "Laporan Insiden - " + hasil.getNomorDokumen(), hasil.cetak());
+            DokumenPreviewDialog.show(this, LaporanFactory.dariInsiden(hasil));
         } catch (RuntimeException ex) {
             Theme.showError(this, "Gagal memproses insiden: " + ex.getMessage());
         }
@@ -291,8 +291,7 @@ public class InsidenPanel extends JPanel implements Refreshable {
             return;
         }
         LaporanInsiden laporan = daftarInsiden.get(row);
-        DokumenPreviewDialog.show(this,
-                "Laporan Insiden - " + laporan.getNomorDokumen(), laporan.cetak());
+        DokumenPreviewDialog.show(this, LaporanFactory.dariInsiden(laporan));
     }
 
     private StatusInsiden statusDariLabel(String label) {

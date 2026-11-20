@@ -1,13 +1,19 @@
 package ihsse.gui;
 
+import ihsse.report.JasperReportUtil;
+import ihsse.report.ReportDefinition;
 import javax.swing.JButton;
 import javax.swing.JDialog;
+import javax.swing.JFileChooser;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.SwingUtilities;
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Component;
+import java.awt.Desktop;
 import java.awt.Dialog;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
@@ -16,6 +22,8 @@ import java.awt.Toolkit;
 import java.awt.datatransfer.StringSelection;
 import java.awt.Window;
 import java.awt.print.PrinterException;
+import java.io.File;
+import java.nio.file.Files;
 
 /**
  * Dialog pratinjau dokumen (visitor pass, sertifikat, inspeksi, insiden)
@@ -24,14 +32,22 @@ import java.awt.print.PrinterException;
 public final class DokumenPreviewDialog extends JDialog {
 
     private final JTextArea textArea;
+    private final ReportDefinition laporan;
 
     private DokumenPreviewDialog(Window owner, String judul, String isi) {
+        this(owner, judul, isi, null);
+    }
+
+    private DokumenPreviewDialog(Window owner, String judul, String isi,
+                                 ReportDefinition laporan) {
         super(owner, judul, Dialog.ModalityType.APPLICATION_MODAL);
+        this.laporan = laporan;
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setLayout(new BorderLayout(0, 12));
         getRootPane().setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 18, 16, 18));
 
-        add(Theme.title(judul), BorderLayout.NORTH);
+        JLabel labelJudul = Theme.title(judul);
+        add(labelJudul, BorderLayout.NORTH);
 
         textArea = new JTextArea(isi);
         textArea.setEditable(false);
@@ -71,6 +87,43 @@ public final class DokumenPreviewDialog extends JDialog {
         add(tombol, BorderLayout.SOUTH);
 
         initializeDesignForm();
+
+        // Tombol ekspor sengaja diletakkan di header agar mudah ditemukan.
+        // FormComponentRegistry menghapus child JPanel saat initComponents(),
+        // jadi penambahan dilakukan setelahnya.
+        if (laporan != null) {
+            JPanel header = new JPanel(new BorderLayout(16, 6));
+            header.setOpaque(false);
+            header.add(labelJudul, BorderLayout.WEST);
+
+            JPanel aksi = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
+            aksi.setOpaque(false);
+            aksi.add(Theme.muted("Simpan sebagai:"));
+            JButton pdf = Theme.downloadButton("Unduh PDF", Theme.ACCENT_DARK);
+            pdf.setToolTipText("Simpan laporan sebagai file PDF");
+            pdf.addActionListener(e -> unduh("pdf"));
+            JButton excel = Theme.downloadButton("Unduh Excel", new Color(37, 99, 235));
+            excel.setToolTipText("Simpan laporan sebagai file Excel (.xlsx)");
+            excel.addActionListener(e -> unduh("xlsx"));
+            aksi.add(pdf);
+            aksi.add(excel);
+            header.add(aksi, BorderLayout.EAST);
+            add(header, BorderLayout.NORTH);
+        }
+
+        // Kode generated NetBeans mengunci scroll ke 820x540 dan mematikan
+        // word wrap. Kembalikan ke ukuran layar dan teks yang enak dibaca.
+        design_textArea.setOpaque(true);
+        design_textArea.setBackground(Color.WHITE);
+        design_textArea.setLineWrap(true);
+        design_textArea.setWrapStyleWord(true);
+        design_component_1.setPreferredSize(new Dimension(
+                Math.min(820, layar.width - 120),
+                Math.min(540, layar.height - 180)));
+        design_component_1.setBorder(
+                javax.swing.BorderFactory.createLineBorder(Theme.BORDER, 1, true));
+        setMinimumSize(new Dimension(520, 400));
+
         pack();
         setLocationRelativeTo(owner);
     }
@@ -79,6 +132,40 @@ public final class DokumenPreviewDialog extends JDialog {
         Window owner = parent == null ? null : SwingUtilities.getWindowAncestor(parent);
         DokumenPreviewDialog dialog = new DokumenPreviewDialog(owner, judul, isi);
         dialog.setVisible(true);
+    }
+
+    public static void show(Component parent, ReportDefinition laporan) {
+        Window owner = parent == null ? null : SwingUtilities.getWindowAncestor(parent);
+        DokumenPreviewDialog dialog = new DokumenPreviewDialog(
+                owner, laporan.getJudul(), laporan.getIsiTeks(), laporan);
+        dialog.setVisible(true);
+    }
+
+    private void unduh(String format) {
+        JFileChooser chooser = new JFileChooser();
+        chooser.setDialogTitle("Simpan laporan " + format.toUpperCase());
+        File awal = new File(System.getProperty("user.home"), "Documents");
+        File berkas = new File(awal, laporan.getNamaFile() + "." + format);
+        chooser.setSelectedFile(berkas);
+        if (chooser.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) {
+            return;
+        }
+        File tujuan = chooser.getSelectedFile();
+        if (!tujuan.getName().toLowerCase().endsWith("." + format)) {
+            tujuan = new File(tujuan.getAbsolutePath() + "." + format);
+        }
+        try {
+            byte[] data = "pdf".equals(format)
+                    ? JasperReportUtil.eksporPdf(laporan)
+                    : JasperReportUtil.eksporXlsx(laporan);
+            Files.write(tujuan.toPath(), data);
+            Theme.showInfo(this, "Laporan tersimpan di:\n" + tujuan.getAbsolutePath());
+            if (Desktop.isDesktopSupported()) {
+                Desktop.getDesktop().open(tujuan);
+            }
+        } catch (Exception ex) {
+            Theme.showError(this, "Gagal mengekspor laporan: " + ex.getMessage());
+        }
     }
     /** Reuses the approved UI components, models and listeners in the Design layout. */
     private void initializeDesignForm() {

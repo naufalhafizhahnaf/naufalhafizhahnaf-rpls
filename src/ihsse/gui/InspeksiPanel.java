@@ -5,6 +5,7 @@ import ihsse.model.FasilitasKeselamatan;
 import ihsse.model.InformasiHSSE;
 import ihsse.model.KondisiFasilitas;
 import ihsse.model.LaporanInspeksi;
+import ihsse.report.LaporanFactory;
 import ihsse.service.InformasiService;
 import ihsse.service.InspeksiService;
 
@@ -250,8 +251,7 @@ public class InspeksiPanel extends JPanel implements Refreshable {
                     tindakan.trim(), catatan.trim());
             refreshData();
             onChange.run();
-            DokumenPreviewDialog.show(this,
-                    "Laporan Inspeksi - " + laporan.getNomorDokumen(), laporan.cetak());
+            DokumenPreviewDialog.show(this, LaporanFactory.dariInspeksi(laporan));
             tindakanField.setText("");
             catatanArea.setText("");
         } catch (IllegalArgumentException ex) {
@@ -268,8 +268,7 @@ public class InspeksiPanel extends JPanel implements Refreshable {
             return;
         }
         LaporanInspeksi laporan = daftarLaporan.get(row);
-        DokumenPreviewDialog.show(this,
-                "Laporan Inspeksi - " + laporan.getNomorDokumen(), laporan.cetak());
+        DokumenPreviewDialog.show(this, LaporanFactory.dariInspeksi(laporan));
     }
 
     private KondisiFasilitas kondisiDari(String label) {

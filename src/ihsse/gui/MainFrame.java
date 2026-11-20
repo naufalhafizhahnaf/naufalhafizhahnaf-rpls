@@ -47,10 +47,12 @@ public class MainFrame extends JFrame {
     private final JLabel pageSubtitleLabel = new JLabel();
     private final JPanel navPanel = new JPanel();
     private final Map<String, JButton> navButtons = new LinkedHashMap<>();
+    private final Map<String, JPanel> halaman = new LinkedHashMap<>();
     private final Map<String, Refreshable> refreshables = new LinkedHashMap<>();
     private final Map<String, String> pageTitles = new LinkedHashMap<>();
     private final Map<String, String> pageSubtitles = new LinkedHashMap<>();
     private String currentKey = "dashboard";
+    private final Dimension ukuranJendela;
 
     public MainFrame(Admin admin) {
         this.admin = admin;
@@ -59,7 +61,8 @@ public class MainFrame extends JFrame {
         Dimension layar = Toolkit.getDefaultToolkit().getScreenSize();
         int lebar = Math.min(1280, Math.max(760, layar.width - 80));
         int tinggi = Math.min(800, Math.max(560, layar.height - 80));
-        setSize(lebar, tinggi);
+        ukuranJendela = new Dimension(lebar, tinggi);
+        setSize(ukuranJendela);
         setMinimumSize(new Dimension(Math.min(1100, lebar), Math.min(700, tinggi)));
         setLocationRelativeTo(null);
 
@@ -73,6 +76,8 @@ public class MainFrame extends JFrame {
         daftarkanHalaman();
         showPage("dashboard");
         initializeDesignForm();
+        rapikanTampilanSetelahDesign();
+        showPage("dashboard");
     }
 
     private JPanel buatSidebar() {
@@ -221,11 +226,17 @@ public class MainFrame extends JFrame {
                 insidenService, admin, this::dataChanged);
         tambahHalaman("insiden", "Laporan Insiden", "Laporan Insiden",
                 "Terima laporan publik dan proses tindak lanjutnya.", insiden);
+
+        CetakLaporanPanel cetak = new CetakLaporanPanel(
+                pengunjungService, induksiService, inspeksiService, insidenService);
+        tambahHalaman("cetak", "Cetak Laporan", "Cetak Laporan",
+                "Pratinjau, cetak, dan unduh laporan HSSE dalam PDF atau Excel.", cetak);
     }
 
     private void tambahHalaman(String key, String navLabel, String pageTitle,
                                String subtitle, JPanel panel) {
         contentPanel.add(panel, key);
+        halaman.put(key, panel);
         pageTitles.put(key, pageTitle);
         pageSubtitles.put(key, subtitle);
         if (panel instanceof Refreshable) {
@@ -307,11 +318,52 @@ public class MainFrame extends JFrame {
     public InformasiService getInformasiService() {
         return informasiService;
     }
+
+    /**
+     * Kode generated NetBeans menimpa beberapa properti yang sudah diatur
+     * secara programatik (ukuran jendela, padding, dan data dinamis).
+     * Method ini mengembalikannya setelah {@code initComponents()} selesai.
+     */
+    private void rapikanTampilanSetelahDesign() {
+        setSize(ukuranJendela);
+        setMinimumSize(new Dimension(
+                Math.min(1100, ukuranJendela.width),
+                Math.min(700, ukuranJendela.height)));
+        setLocationRelativeTo(null);
+
+        design_component_0_0.setBorder(new EmptyBorder(26, 24, 24, 24));
+        design_navPanel.setBorder(new EmptyBorder(6, 12, 6, 12));
+        design_component_0_2.setBorder(new EmptyBorder(16, 18, 20, 18));
+        design_component_1_0.setBorder(new EmptyBorder(22, 28, 8, 28));
+        design_contentPanel.setBorder(new EmptyBorder(8, 28, 24, 28));
+
+        design_component_0_2_0_0.setText(initial(admin.getNama()));
+        design_component_0_2_0_1_0.setText(admin.getNama());
+        design_component_0_2_0_1_2.setText(admin.getJabatan());
+        design_component_1_0_1_0.setText(tanggalHariIni());
+
+        EmptyBorder navBorder = new EmptyBorder(11, 18, 11, 18);
+        for (JButton nav : navButtons.values()) {
+            nav.setBorder(navBorder);
+        }
+        design_component_0_2_1.setBorder(new EmptyBorder(8, 8, 8, 8));
+    }
+
+    private String tanggalHariIni() {
+        return LocalDate.now().format(DateTimeFormatter.ofPattern(
+                "EEEE, dd MMMM yyyy", java.util.Locale.forLanguageTag("id-ID")));
+    }
+
     /** Reuses the approved UI components, models and listeners in the Design layout. */
     private void initializeDesignForm() {
         formComponents = new FormComponentRegistry(getContentPane(), contentPanel);
         initComponents();
         cardLayout = (java.awt.CardLayout) contentPanel.getLayout();
+        // generated code mengganti CardLayout instance baru, sehingga daftar
+        // card hilang. Daftarkan ulang supaya showPage() benar-benar berpindah.
+        for (Map.Entry<String, JPanel> entry : halaman.entrySet()) {
+            contentPanel.add(entry.getValue(), entry.getKey());
+        }
         formComponents = null;
     }
 

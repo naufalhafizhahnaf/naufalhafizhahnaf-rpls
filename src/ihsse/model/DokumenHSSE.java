@@ -58,6 +58,13 @@ public abstract class DokumenHSSE implements Dicetak {
         return "Dokumen ini dihasilkan oleh sistem I-HSSE Universitas Gunadarma Kampus J6.";
     }
 
+    /**
+     * Akses publik ke catatan kaki untuk keperluan laporan/ekspor JasperReports.
+     */
+    public String catatanKaki() {
+        return getCatatanKaki();
+    }
+
     protected String baris(String label, Object nilai) {
         return String.format("  %-20s: %s%n", label, nilai == null ? "-" : nilai);
     }

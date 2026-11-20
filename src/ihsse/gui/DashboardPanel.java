@@ -20,6 +20,7 @@ import javax.swing.border.MatteBorder;
 import javax.swing.table.DefaultTableModel;
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.Font;
 import java.awt.GridLayout;
 import java.time.LocalTime;
@@ -100,6 +101,7 @@ public class DashboardPanel extends JPanel implements Refreshable {
         statusLabel.setBorder(new EmptyBorder(0, 4, 0, 0));
         add(statusLabel, BorderLayout.SOUTH);
         initializeDesignForm();
+        rapikanSetelahDesign();
     }
 
     private JPanel buatTabelCard(String judul, String keterangan,
@@ -210,6 +212,87 @@ public class DashboardPanel extends JPanel implements Refreshable {
             valueLabel.setText(String.valueOf(nilai));
         }
     }
+    /**
+     * Mengembalikan spacing, border kartu, dan model tabel yang ditimpa oleh
+     * kode generated NetBeans setelah {@code initComponents()}.
+     */
+    private void rapikanSetelahDesign() {
+        // setLayout() menghapus constraint lama. Simpan anaknya dulu, lalu
+        // pasang layout baru DAN tambahkan ulang anaknya dengan constraint yang benar.
+        Component[] anakRoot = getComponents();
+        setLayout(new BorderLayout(0, 16));
+        for (Component anak : anakRoot) {
+            add(anak, anak == design_component_0 ? BorderLayout.NORTH
+                    : anak == design_component_1 ? BorderLayout.CENTER
+                    : BorderLayout.SOUTH);
+        }
+
+        Component[] kartuStatLama = design_component_0.getComponents();
+        design_component_0.setLayout(new GridLayout(2, 3, 14, 14));
+        for (Component kartu : kartuStatLama) {
+            design_component_0.add(kartu);
+        }
+
+        Component[] kartuBawahLama = design_component_1.getComponents();
+        design_component_1.setLayout(new GridLayout(1, 2, 16, 0));
+        for (Component kartu : kartuBawahLama) {
+            design_component_1.add(kartu);
+        }
+
+        Color[] aksen = {
+            new Color(52, 120, 196),
+            new Color(14, 159, 110),
+            new Color(120, 92, 190),
+            new Color(220, 140, 35),
+            new Color(214, 69, 69),
+            new Color(35, 148, 96)
+        };
+        JPanel[] kartuStat = {
+            design_component_0_0, design_component_0_1, design_component_0_2,
+            design_component_0_3, design_component_0_4, design_component_0_5
+        };
+        for (int i = 0; i < kartuStat.length; i++) {
+            kartuStat[i].setBorder(new CompoundBorder(
+                    new MatteBorder(0, 5, 0, 0, aksen[i]),
+                    new CompoundBorder(
+                            new LineBorder(Theme.BORDER, 1, true),
+                            new EmptyBorder(13, 16, 13, 16))));
+        }
+
+        pasangModelTabel(design_component_1_0_1_0, insidenModel, 4,
+                150, 140, 130, 160, 90);
+        pasangModelTabel(design_component_1_1_1_0, fasilitasModel, 2,
+                110, 170, 110, 110);
+
+        rapikanKartuTabel(design_component_1_0,
+                design_component_1_0_0, design_component_1_0_1);
+        rapikanKartuTabel(design_component_1_1,
+                design_component_1_1_0, design_component_1_1_1);
+        design_component_1_0_1.setBorder(BorderFactory.createEmptyBorder());
+        design_component_1_1_1.setBorder(BorderFactory.createEmptyBorder());
+        design_statusLabel.setBorder(new EmptyBorder(4, 4, 4, 4));
+    }
+
+    private void rapikanKartuTabel(JPanel kartu, JPanel header, JScrollPane tabel) {
+        kartu.setLayout(new BorderLayout(0, 10));
+        kartu.add(header, BorderLayout.NORTH);
+        kartu.add(tabel, BorderLayout.CENTER);
+        kartu.setBorder(new CompoundBorder(
+                new LineBorder(Theme.BORDER, 1, true),
+                new EmptyBorder(14, 16, 14, 16)));
+    }
+
+    private void pasangModelTabel(JTable tabel, DefaultTableModel model,
+                                  int statusColumn, int... lebarKolom) {
+        tabel.setModel(model);
+        tabel.setRowHeight(28);
+        if (statusColumn >= 0 && statusColumn < tabel.getColumnCount()) {
+            tabel.getColumnModel().getColumn(statusColumn)
+                    .setCellRenderer(Theme.statusRenderer());
+        }
+        Theme.styleTableColumns(tabel, lebarKolom);
+    }
+
     /** Reuses the approved UI components, models and listeners in the Design layout. */
     private void initializeDesignForm() {
         formComponents = new FormComponentRegistry(this);

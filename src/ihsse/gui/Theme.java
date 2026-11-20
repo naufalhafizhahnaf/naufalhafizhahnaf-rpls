@@ -1,5 +1,6 @@
 package ihsse.gui;
 
+import com.formdev.flatlaf.FlatLightLaf;
 import ihsse.model.StatusInsiden;
 
 import javax.swing.BorderFactory;
@@ -64,24 +65,31 @@ public final class Theme {
 
     public static void install() {
         try {
-            for (UIManager.LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
+            FlatLightLaf.setup();
         } catch (Exception ignored) {
-            // fallback ke look and feel default
+            try {
+                UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+            } catch (Exception fallback) {
+                // gunakan Look and Feel default JVM
+            }
         }
-        UIManager.put("control", BACKGROUND);
-        UIManager.put("info", CARD);
-        UIManager.put("nimbusBase", SIDEBAR);
-        UIManager.put("nimbusBlueGrey", new Color(210, 216, 222));
-        UIManager.put("nimbusLightBackground", CARD);
-        UIManager.put("text", TEXT);
-        UIManager.put("Table.alternateRowColor", new Color(250, 251, 252));
-        UIManager.put("Table.showGrid", false);
+
         UIManager.put("defaultFont", FONT);
+        UIManager.put("Button.arc", 12);
+        UIManager.put("Component.arc", 12);
+        UIManager.put("TextComponent.arc", 8);
+        UIManager.put("ScrollBar.width", 12);
+        UIManager.put("ScrollBar.thumbArc", 999);
+        UIManager.put("ProgressBar.arc", 8);
+        UIManager.put("PasswordField.showRevealButton", true);
+        UIManager.put("Table.rowHeight", 34);
+        UIManager.put("Table.showGrid", false);
+        UIManager.put("Table.alternateRowColor", new Color(249, 251, 250));
+        UIManager.put("Table.selectionBackground", ACCENT_SOFT);
+        UIManager.put("Table.selectionForeground", TEXT);
+        UIManager.put("TableHeader.background", TABLE_HEADER);
+        UIManager.put("TableHeader.foreground", MUTED);
+        UIManager.put("Component.focusWidth", 1);
     }
 
     public static JButton primaryButton(String text) {
@@ -94,6 +102,10 @@ public final class Theme {
 
     public static JButton dangerButton(String text) {
         return new RoundedButton(text, DANGER, Color.WHITE);
+    }
+
+    public static JButton downloadButton(String text, Color warna) {
+        return new RoundedButton(text, warna, Color.WHITE);
     }
 
     public static JButton navButton(String text) {

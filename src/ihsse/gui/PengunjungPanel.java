@@ -3,6 +3,7 @@ package ihsse.gui;
 import ihsse.model.Admin;
 import ihsse.model.Pengunjung;
 import ihsse.model.VisitorPass;
+import ihsse.report.LaporanFactory;
 import ihsse.service.PengunjungService;
 
 import javax.swing.JButton;
@@ -261,8 +262,7 @@ public class PengunjungPanel extends JPanel implements Refreshable {
             refreshData();
             onChange.run();
             tabs.setSelectedIndex(1);
-            DokumenPreviewDialog.show(this, "Visitor Pass - " + pass.getNomorDokumen(),
-                    pass.cetak());
+            DokumenPreviewDialog.show(this, LaporanFactory.dariVisitorPass(pass));
         }
     }
 
@@ -273,8 +273,7 @@ public class PengunjungPanel extends JPanel implements Refreshable {
             return;
         }
         VisitorPass pass = daftarPass.get(row);
-        DokumenPreviewDialog.show(this, "Visitor Pass - " + pass.getNomorDokumen(),
-                pass.cetak());
+        DokumenPreviewDialog.show(this, LaporanFactory.dariVisitorPass(pass));
     }
 
     private String required(JTextField field, String label) {

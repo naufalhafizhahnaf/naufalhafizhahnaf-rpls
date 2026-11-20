@@ -3,6 +3,7 @@ package ihsse.gui;
 import ihsse.model.Admin;
 import ihsse.model.Pengunjung;
 import ihsse.model.SertifikatInduksi;
+import ihsse.report.LaporanFactory;
 import ihsse.service.InduksiService;
 import ihsse.service.PengunjungService;
 
@@ -240,8 +241,7 @@ public class InduksiPanel extends JPanel implements Refreshable {
                     pengunjung, admin, namaFasilitator.trim());
             refreshData();
             onChange.run();
-            DokumenPreviewDialog.show(this,
-                    "Sertifikat - " + sertifikat.getNomorDokumen(), sertifikat.cetak());
+            DokumenPreviewDialog.show(this, LaporanFactory.dariSertifikat(sertifikat));
         } catch (RuntimeException ex) {
             Theme.showError(this, "Gagal menyelesaikan induksi: " + ex.getMessage());
         }
@@ -254,8 +254,7 @@ public class InduksiPanel extends JPanel implements Refreshable {
             return;
         }
         SertifikatInduksi sertifikat = daftarSertifikat.get(row);
-        DokumenPreviewDialog.show(this,
-                "Sertifikat - " + sertifikat.getNomorDokumen(), sertifikat.cetak());
+        DokumenPreviewDialog.show(this, LaporanFactory.dariSertifikat(sertifikat));
     }
     /** Reuses the approved UI components, models and listeners in the Design layout. */
     private void initializeDesignForm() {
