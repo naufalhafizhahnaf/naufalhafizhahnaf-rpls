@@ -63,6 +63,40 @@
             <artifactId>slf4j-simple</artifactId>
             <version>${slf4j.version}</version>
         </dependency>
+
+        <!-- JasperReports: pratinjau, cetak, dan ekspor PDF/Excel -->
+        <dependency>
+            <groupId>net.sf.jasperreports</groupId>
+            <artifactId>jasperreports</artifactId>
+            <version>7.1.1</version>
+        </dependency>
+        <dependency>
+            <groupId>net.sf.jasperreports</groupId>
+            <artifactId>jasperreports-pdf</artifactId>
+            <version>7.1.1</version>
+        </dependency>
+        <dependency>
+            <groupId>net.sf.jasperreports</groupId>
+            <artifactId>jasperreports-excel-poi</artifactId>
+            <version>7.1.1</version>
+        </dependency>
+        <dependency>
+            <groupId>net.sf.jasperreports</groupId>
+            <artifactId>jasperreports-fonts</artifactId>
+            <version>7.1.1</version>
+        </dependency>
+        <dependency>
+            <groupId>net.sf.jasperreports</groupId>
+            <artifactId>jasperreports-metadata</artifactId>
+            <version>7.1.1</version>
+        </dependency>
+
+        <!-- FlatLaf: Look and Feel modern untuk GUI Swing -->
+        <dependency>
+            <groupId>com.formdev</groupId>
+            <artifactId>flatlaf</artifactId>
+            <version>3.8</version>
+        </dependency>
     </dependencies>
 
     <build>
@@ -94,7 +128,7 @@
                 <configuration>
                     <archive>
                         <manifest>
-                            <mainClass>ihsse.gui.GuiMain</mainClass>
+p                            <mainClass>ihsse.gui.GuiMain</mainClass>
                         </manifest>
                     </archive>
                 </configuration>
